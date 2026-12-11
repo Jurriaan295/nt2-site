@@ -13,7 +13,7 @@ const breadcrumbSchema = {
 // Veelgestelde vragen: dezelfde tekst staat op de pagina en in de gegevens voor Google.
 const faqs = [
   { q: 'Wat is NT2 op de werkvloer?', a: 'Nederlandse les voor anderstaligen, gericht op de taal die zij op het werk nodig hebben.' },
-  { q: 'Waar zijn de lessen?', a: 'Bij u op locatie, in Friesland en elders in Nederland.' },
+  { q: 'Waar zijn de lessen?', a: 'Bij u op locatie, in Friesland, Groningen en elders in Nederland.' },
   { q: 'Wanneer kunnen we starten?', a: 'Meestal binnen 1 tot 4 weken.' },
   { q: 'Wat kost het?', a: 'Dat hangt af van de groep en de locatie. U kunt vrijblijvend een offerte aanvragen.' },
 ];
@@ -24,7 +24,7 @@ const faqSchema = {
   mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
 };
 ---
-<BaseLayout title="NT2 op de werkvloer: incompany taaltraining Nederlands" description="NT2 op de werkvloer: incompany taaltraining Nederlands voor anderstalige medewerkers, bij u op locatie in Friesland en elders in Nederland.">
+<BaseLayout title="NT2 op de werkvloer: incompany taaltraining Nederlands" description="NT2 op de werkvloer: incompany taaltraining Nederlands voor anderstalige medewerkers, bij u op locatie in Friesland, Groningen en elders in Nederland.">
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 
@@ -68,7 +68,7 @@ const faqSchema = {
     <section style="padding-top:0;">
       <div class="container">
         <h2>Incompany taaltraining op locatie bij uw bedrijf</h2>
-        <p>Heeft u anderstalige medewerkers? Ik geef Nederlandse les (NT2) bij u op locatie: in de kantine, op kantoor of op de werkvloer. We oefenen met de woorden en situaties uit hun eigen werk, zoals instructies, werkoverleg en veiligheid.</p>
+        <p>Heeft u anderstalige medewerkers? Ik geef Nederlandse les (NT2) bij u op locatie: in de kantine, op kantoor of op de werkvloer. We oefenen met de woorden en situaties uit hun eigen werk, zoals instructies, werkoverleg en veiligheid. Ik geef ook taaltraining in Groningen, bij u op de werkvloer.</p>
         <p>Dat kan één-op-één of als groepstraining Nederlands met 4 tot 12 deelnemers. U krijgt een taaltraining op maat: in een kennismakingsgesprek kijk ik naar het niveau en de werksituatie en geef ik advies over de aanpak.</p>
       </div>
     </section>
@@ -192,6 +192,7 @@ const faqSchema = {
         <ul class="meer-info-list">
           <li><a href="/nt2-voor-particulieren/">Nederlandse les voor particulieren</a></li>
           <li><a href="/nederlandse-les-friesland/">Nederlandse les in Friesland</a></li>
+          <li><a href="/nederlandse-les-groningen/">Nederlandse les in Groningen</a></li>
           <li><a href="/nederlandse-les-nederland/">Nederlandse les in Nederland</a></li>
         </ul>
       </div>
