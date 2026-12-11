@@ -122,52 +122,6 @@ const description = 'Nederlands leren op locatie voor bedrijven en particulieren
     </div>
   </section>
 
-  <!-- REVIEWS -->
-  <section class="section-tight bg-soft reviews-section">
-    <div class="container">
-      <p class="eyebrow text-center">Ervaringen</p>
-      <h2 class="text-center reviews-h2">Wat cursisten zeggen</h2>
-      <p class="text-center reviews-rating"><span class="reviews-stars" aria-hidden="true">★★★★☆</span> 4,3 sterren op <a href="https://www.google.com/maps/place/TaalPartner/@53.0521468,5.5767928,17z/data=!4m8!3m7!1s0x8dc63645a062dad5:0x6472a0da78d84b1a!8m2!3d53.0521468!4d5.5767928!9m1!1b1!16s%2Fg%2F11z69ntvdr" target="_blank" rel="noopener">Google</a></p>
-
-      <div class="review-slider-wrap">
-        <div class="review-slider" id="reviewSlider">
-          <!-- Viewport: knipt alleen de track af, niet de pijltjes -->
-          <div class="review-viewport">
-            <!-- Track met reviews — echte Google-reviews, voeg hier makkelijk nieuwe toe -->
-            <div class="review-track" id="reviewTrack">
-              <div class="review-slide">
-                <p class="review-stars-mini" aria-hidden="true">★★★★★</p>
-                <p class="review-text">Ik vond de lessen bij Kristina erg leuk en leerzaam. Ze legt alles duidelijk uit en geeft veel zelfvertrouwen.</p>
-                <p class="review-name">Emma Schneider</p>
-              </div>
-              <div class="review-slide">
-                <p class="review-stars-mini" aria-hidden="true">★★★★☆</p>
-                <p class="review-text">Geweldige lessen!</p>
-                <p class="review-name">Isabella Harris</p>
-              </div>
-              <div class="review-slide">
-                <p class="review-stars-mini" aria-hidden="true">★★★★☆</p>
-                <p class="review-text">De lessen waren leuk en leerzaam.</p>
-                <p class="review-name">Олена Коваленко</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Navigatiepijlen (alleen mobiel) -->
-          <button class="review-arrow review-prev" id="reviewPrev" aria-label="Vorige review">&#8249;</button>
-          <button class="review-arrow review-next" id="reviewNext" aria-label="Volgende review">&#8250;</button>
-
-          <!-- Dots (alleen mobiel) -->
-          <div class="review-dots" id="reviewDots">
-            <span class="review-dot" data-index="0"></span>
-            <span class="review-dot" data-index="1"></span>
-            <span class="review-dot" data-index="2"></span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- KPI STRIP -->
   <section class="section-tight kpi-section">
     <div class="container surface kpi-strip">
@@ -335,39 +289,5 @@ const description = 'Nederlands leren op locatie voor bedrijven en particulieren
     </div>
   </section>
 
-
-<script>
-  // ── Review Slider ──────────────────────────────────────────────
-  const track   = document.getElementById('reviewTrack');
-  const dots    = document.querySelectorAll('.review-dot');
-  const prev    = document.getElementById('reviewPrev');
-  const next    = document.getElementById('reviewNext');
-
-  // Op desktop staan de reviews als statische kaarten naast elkaar (grid) —
-  // de schuif-logica is alleen nodig voor de mobiele slider.
-  if (track && window.matchMedia('(max-width: 900px)').matches) {
-    const slides = track.querySelectorAll('.review-slide');
-    let current  = 0;
-
-    function goTo(index: number) {
-      current = (index + slides.length) % slides.length;
-      (track as HTMLElement).style.transform = `translateX(-${current * 100}%)`;
-      dots.forEach((d, i) => d.classList.toggle('active', i === current));
-    }
-
-    // Initieel: eerste dot actief
-    goTo(0);
-
-    prev?.addEventListener('click', () => { goTo(current - 1); });
-    next?.addEventListener('click', () => { goTo(current + 1); });
-
-    dots.forEach(dot => {
-      dot.addEventListener('click', () => {
-        const idx = parseInt((dot as HTMLElement).dataset.index ?? '0');
-        goTo(idx);
-      });
-    });
-  }
-</script>
 
 </BaseLayout>
